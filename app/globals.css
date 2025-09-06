@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens to match Tunisian spice theme */
+  --background: oklch(0.97 0.02 85); /* Off-White #FAF3E0 */
+  --foreground: oklch(0.45 0.05 65); /* Cumin Brown #7B5C3A */
+  --card: oklch(1 0 0); /* White for spice cards */
+  --card-foreground: oklch(0.45 0.05 65); /* Cumin Brown for card text */
+  --popover: oklch(1 0 0); /* White for popovers */
+  --popover-foreground: oklch(0.45 0.05 65); /* Cumin Brown for popover text */
+  --primary: oklch(0.55 0.15 15); /* Chili Red #C72C41 */
+  --primary-foreground: oklch(1 0 0); /* White text for buttons */
+  --secondary: oklch(0.75 0.12 85); /* Turmeric Yellow #F6A600 */
+  --secondary-foreground: oklch(0.45 0.05 65); /* Cumin Brown for secondary text */
+  --muted: oklch(0.8 0.01 85); /* Warm Gray #BFBFBF */
+  --muted-foreground: oklch(0.45 0.05 65); /* Cumin Brown for muted text */
+  --accent: oklch(0.75 0.12 85); /* Turmeric Yellow for hover states */
+  --accent-foreground: oklch(0.45 0.05 65); /* Cumin Brown for accent text */
+  --destructive: oklch(0.55 0.15 15); /* Red for error messages */
+  --destructive-foreground: oklch(1 0 0); /* White text for errors */
+  --border: oklch(0.8 0.01 85); /* Warm Gray for borders */
+  --input: oklch(1 0 0); /* White for input fields */
+  --ring: oklch(0.55 0.15 15); /* Chili Red for focus rings */
+  --chart-1: oklch(0.75 0.12 85); /* Turmeric Yellow */
+  --chart-2: oklch(0.55 0.15 15); /* Chili Red */
+  --chart-3: oklch(0.45 0.05 65); /* Cumin Brown */
+  --chart-4: oklch(0.8 0.01 85); /* Warm Gray */
+  --chart-5: oklch(0.97 0.02 85); /* Off-White */
+  --radius: 0.5rem; /* Rounded corners for cards and buttons */
+  --sidebar: oklch(0.97 0.02 85); /* Off-White for sidebar */
+  --sidebar-foreground: oklch(0.45 0.05 65); /* Cumin Brown for sidebar text */
+  --sidebar-primary: oklch(0.55 0.15 15); /* Chili Red for sidebar highlights */
+  --sidebar-primary-foreground: oklch(1 0 0); /* White text for sidebar highlights */
+  --sidebar-accent: oklch(0.75 0.12 85); /* Turmeric Yellow for sidebar accents */
+  --sidebar-accent-foreground: oklch(0.45 0.05 65); /* Cumin Brown for sidebar accent text */
+  --sidebar-border: oklch(0.8 0.01 85); /* Warm Gray for sidebar borders */
+  --sidebar-ring: oklch(0.55 0.15 15); /* Chili Red for sidebar focus rings */
+}
+
+.dark {
+  /* Updated dark mode colors to maintain spice theme */
+  --background: oklch(0.15 0.02 65); /* Dark Cumin Brown */
+  --foreground: oklch(0.97 0.02 85); /* Off-White text */
+  --card: oklch(0.2 0.02 65); /* Darker card background */
+  --card-foreground: oklch(0.97 0.02 85); /* Off-White card text */
+  --popover: oklch(0.2 0.02 65); /* Dark popover */
+  --popover-foreground: oklch(0.97 0.02 85); /* Off-White popover text */
+  --primary: oklch(0.65 0.15 15); /* Lighter Chili Red */
+  --primary-foreground: oklch(0.97 0.02 85); /* Off-White button text */
+  --secondary: oklch(0.3 0.05 65); /* Darker secondary */
+  --secondary-foreground: oklch(0.97 0.02 85); /* Off-White secondary text */
+  --muted: oklch(0.3 0.05 65); /* Darker muted */
+  --muted-foreground: oklch(0.7 0.02 85); /* Lighter muted text */
+  --accent: oklch(0.3 0.05 65); /* Darker accent */
+  --accent-foreground: oklch(0.97 0.02 85); /* Off-White accent text */
+  --destructive: oklch(0.5 0.2 15); /* Darker destructive */
+  --destructive-foreground: oklch(0.8 0.15 15); /* Lighter destructive text */
+  --border: oklch(0.3 0.05 65); /* Darker border */
+  --input: oklch(0.3 0.05 65); /* Darker input */
+  --ring: oklch(0.5 0.1 65); /* Darker ring */
+  --chart-1: oklch(0.6 0.2 270); /* Dark chart colors */
+  --chart-2: oklch(0.7 0.17 160);
+  --chart-3: oklch(0.75 0.18 70);
+  --chart-4: oklch(0.6 0.26 300);
+  --chart-5: oklch(0.65 0.25 15);
+  --sidebar: oklch(0.2 0.02 65); /* Dark sidebar */
+  --sidebar-foreground: oklch(0.97 0.02 85); /* Off-White sidebar text */
+  --sidebar-primary: oklch(0.6 0.2 270); /* Sidebar primary */
+  --sidebar-primary-foreground: oklch(0.97 0.02 85); /* Off-White sidebar primary text */
+  --sidebar-accent: oklch(0.3 0.05 65); /* Darker sidebar accent */
+  --sidebar-accent-foreground: oklch(0.97 0.02 85); /* Off-White sidebar accent text */
+  --sidebar-border: oklch(0.3 0.05 65); /* Darker sidebar border */
+  --sidebar-ring: oklch(0.5 0.1 65); /* Darker sidebar ring */
+}
+
+/* Added Google Fonts for Arabic and French typography */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@theme inline {
+  /* Updated font variables to include Arabic font */
+  --font-sans: "Inter", var(--font-geist-sans);
+  --font-arabic: "Cairo", sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Added Arabic font utility class */
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+
+  /* Added RTL support styles */
+  [dir="rtl"] {
+    text-align: right;
+  }
+
+  [dir="rtl"] .rtl\:text-left {
+    text-align: left;
+  }
+
+  [dir="rtl"] .rtl\:text-right {
+    text-align: right;
+  }
+
+  /* Added mobile-specific optimizations */
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+
+  /* Smooth scrolling for mobile */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Mobile viewport optimization */
+  @media (max-width: 768px) {
+    html {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    /* Prevent zoom on input focus */
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+
+    /* Optimize touch targets */
+    button,
+    a,
+    [role="button"] {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
+  /* Loading states */
+  .loading {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  /* Backdrop blur support */
+  @supports (backdrop-filter: blur(10px)) {
+    .backdrop-blur-md {
+      backdrop-filter: blur(12px);
+    }
+
+    .backdrop-blur-sm {
+      backdrop-filter: blur(4px);
+    }
+  }
+}
